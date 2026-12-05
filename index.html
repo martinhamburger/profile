@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,95 +8,517 @@
   <title>Martin · 个人主页</title>
   <style>
     :root {
-      color-scheme: light;
-      --paper: #faf8f2;
-      --ink: #202b25;
-      --muted: #4e5e55;
-      --accent: #24583e;
-      --line: #d9ded2;
+      color-scheme: dark;
+      font-size: 106.25%;
+      --lavender: #c9c7ff;
+      --background: #111c2b;
+      --surface: #202d40;
+      --ink: #f6efe6;
+      --muted: #bbc7d7;
+      --accent: var(--lavender);
+      --accent-bright: #ffd2a2;
+      --line: #37465d;
+      --card-hover: #253147;
+      --card-edge: #697799;
+      --tag: #47333a;
+      --font-family: "Times New Roman", Times, FangSong, "仿宋", STFangsong, "华文仿宋", "Songti SC", "Noto Serif CJK SC", serif;
+      --font-weight: 700;
+      --page-width: 70rem;
+      --section-gap: clamp(3rem, 7vw, 6rem);
+      --hover-curve: cubic-bezier(.2, .75, .25, 1);
+      --spotlight-color: color-mix(in srgb, var(--lavender) 12%, transparent);
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      background: var(--paper);
+      background: var(--background);
       color: var(--ink);
-      font: 1rem/1.75 system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font: var(--font-weight) 1.0625rem/1.75 var(--font-family);
     }
 
-    .container {
-      width: min(100% - 2.75rem, 48rem);
-      margin-inline: auto;
+    .spotlight {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(36rem circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+          var(--spotlight-color), transparent 75%);
+      transition: opacity 280ms var(--hover-curve);
     }
 
-    a { color: var(--accent); text-underline-offset: .22em; }
-    a:hover { color: var(--ink); }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
-
-    .site-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      padding-block: 1.45rem;
-      border-bottom: 1px solid var(--line);
+    .page {
+      position: relative;
     }
 
-    .site-name { color: var(--ink); font-weight: 650; text-decoration: none; }
-    nav { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; }
-    nav a { font-size: .9rem; }
+    a {
+      color: inherit;
+      text-underline-offset: .24em;
+      transition: color 180ms ease;
+    }
 
-    .hero { padding-block: clamp(3rem, 11vw, 6rem) clamp(2rem, 6vw, 3.5rem); }
-    h1 {
-      margin: 0;
-      font: 400 clamp(3.1rem, 10vw, 6rem)/1 Georgia, serif;
-      letter-spacing: -.045em;
+    a:hover {
       color: var(--accent);
     }
 
-    .intro { max-width: 34rem; margin: 1.35rem 0 0; color: var(--muted); }
-    .projects, .site-footer { border-top: 1px solid var(--line); }
-    h2 { margin: 1.65rem 0 .75rem; font-size: 1.25rem; }
-    .project-list { margin: 0; padding: 0; list-style: none; }
-    .project-list li { padding-block: .9rem; }
-    .project-list li + li { border-top: 1px solid var(--line); }
-    h3 { margin: 0; font-size: 1rem; }
-    .project-list p { margin: .25rem 0 0; color: var(--muted); }
-    .site-footer { margin-top: 2.75rem; padding-block: 1.25rem 2rem; font-size: .9rem; }
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 1;
+      top: 1rem;
+      left: 1rem;
+      padding: .5rem .85rem;
+      background: var(--surface);
+      transform: translateY(-200%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .page {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: clamp(2rem, 7vw, 7rem);
+      width: min(calc(100% - clamp(2.5rem, 10vw, 8rem)), var(--page-width));
+      margin-inline: auto;
+      padding-block: clamp(3.5rem, 9vw, 7rem);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 3rem;
+      align-self: start;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.25rem, 7vw, 5.5rem);
+      line-height: .98;
+      letter-spacing: -.075em;
+    }
+
+    .interests {
+      margin: 1.15rem 0 0;
+      color: var(--accent);
+      font-size: 1.0625rem;
+    }
+
+    nav {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .6rem;
+      margin-top: 2.6rem;
+    }
+
+    nav a {
+      display: grid;
+      grid-template-columns: 1.6rem minmax(0, 1fr);
+      align-items: center;
+      gap: .65rem;
+      min-height: 2.65rem;
+      min-width: 9.5rem;
+      padding: .35rem 1.2rem .35rem 0;
+      color: var(--muted);
+      font-size: 1rem;
+      text-decoration: none;
+      transition: color 320ms var(--hover-curve);
+    }
+
+    nav a::before {
+      width: 1.9rem;
+      height: 2px;
+      background: linear-gradient(90deg, var(--lavender), var(--accent-bright));
+      border-radius: 1px;
+      content: "";
+      transform-origin: left;
+      transform: scaleX(.45);
+      transition: transform 320ms var(--hover-curve);
+    }
+
+    .nav-label {
+      transform-origin: left center;
+      transition: transform 320ms var(--hover-curve);
+    }
+
+    :where(.page:has(#about:target)) nav a[href="#about"],
+    :where(.page:has(#notes:target)) nav a[href="#notes"],
+    :where(.page:has(#projects:target)) nav a[href="#projects"] {
+      color: var(--accent);
+    }
+
+    nav a:is(:hover, :focus-visible) {
+      color: var(--accent-bright);
+    }
+
+    nav a:is(:hover, :focus-visible)::before {
+      transform: scaleX(1);
+    }
+
+    nav a:is(:hover, :focus-visible) .nav-label {
+      transform: translateX(.45rem) scale(1.12);
+    }
+
+    .profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .35rem 1rem;
+      margin-top: 2.75rem;
+    }
+
+    .profile-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      color: var(--muted);
+      font-size: .95rem;
+      text-decoration-color: var(--line);
+    }
+
+    .profile-link svg {
+      width: 1.15em;
+      height: 1.15em;
+      flex-shrink: 0;
+    }
+
+    .section {
+      scroll-margin-top: 2rem;
+    }
+
+    .section+.section {
+      margin-top: var(--section-gap);
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      margin: 0 0 1.15rem;
+      color: var(--accent);
+      font-size: 1.3rem;
+      letter-spacing: .04em;
+    }
+
+    h2::before {
+      width: .25rem;
+      height: 1em;
+      border-radius: .2rem;
+      background: var(--accent-bright);
+      content: "";
+    }
+
+    .bio {
+      max-width: 35ch;
+      margin: 0;
+      font-size: clamp(1.15rem, 2vw, 1.35rem);
+    }
+
+    .course-empty {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .notes-link {
+      display: inline-block;
+      color: var(--accent);
+      text-decoration: none;
+      background-image: linear-gradient(90deg, var(--lavender), var(--accent-bright)),
+        linear-gradient(var(--card-edge), var(--card-edge));
+      background-position: left calc(100% - .1em);
+      background-repeat: no-repeat;
+      background-size: 0 2px, 100% 1px;
+      transition: color 220ms ease, background-size 360ms var(--hover-curve);
+    }
+
+    .notes-link:hover,
+    .notes-link:focus-visible {
+      color: var(--accent-bright);
+      background-size: 100% 2px, 100% 1px;
+    }
+
+    .course-heading-link {
+      text-decoration: none;
+    }
+
+    .course-heading-link:is(:hover, :focus-visible) {
+      color: var(--accent-bright);
+    }
+
+    .course-group+.course-group {
+      margin-top: 1.15rem;
+    }
+
+    .course-group h3 {
+      margin: 0 0 .35rem;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .course-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .25rem 1.15rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .course-preview li:nth-child(n + 5) {
+      display: none;
+    }
+
+    .course-directory-link {
+      margin-top: 1rem;
+      font-size: .95rem;
+    }
+
+    .section:has(li) .course-empty {
+      display: none;
+    }
+
+    .project-list {
+      display: grid;
+      gap: .8rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .project-link {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .45rem 1rem;
+      padding: 1.15rem;
+      border: 1px solid var(--line);
+      border-radius: .85rem;
+      background: transparent;
+      text-decoration: none;
+      transition: background-color 250ms ease, border-color 250ms ease,
+        color 180ms ease, opacity 220ms ease;
+    }
+
+    .project-link:hover,
+    .project-link:focus-visible {
+      border-color: var(--card-edge);
+      background: var(--card-hover);
+    }
+
+    .project-link h3 {
+      margin: 0;
+      font-size: 1.125rem;
+    }
+
+    .project-link p {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .project-arrow {
+      color: var(--accent);
+      transition: transform 260ms var(--hover-curve);
+    }
+
+    .project-link:is(:hover, :focus-visible) .project-arrow {
+      transform: translate(3px, -3px);
+    }
+
+    .project-tags {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-top: .35rem;
+    }
+
+    .project-tags span {
+      padding: .13rem .55rem;
+      border-radius: .35rem;
+      background: var(--tag);
+      color: var(--accent-bright);
+      font-size: .8125rem;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .spotlight.is-visible {
+        opacity: 1;
+      }
+
+      .project-list:has(.project-link:hover) .project-link:not(:hover, :focus-visible) {
+        opacity: .8;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spotlight {
+        display: none;
+      }
+
+      :is(a, .project-link, .project-arrow, .nav-label),
+      nav a::before {
+        transition: none;
+      }
+
+      nav a:is(:hover, :focus-visible)::before {
+        transform: scaleX(.45);
+      }
+
+      nav a:is(:hover, :focus-visible) .nav-label,
+      .project-link:is(:hover, :focus-visible) .project-arrow {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 37rem) {
+      .page {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 3rem;
+      }
+
+      .site-header {
+        position: static;
+      }
+
+      nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: .45rem;
+        margin-top: 1.5rem;
+      }
+
+      nav a {
+        min-width: 0;
+      }
+
+      .profile-links {
+        margin-top: .7rem;
+      }
+    }
   </style>
 </head>
-<body id="top">
-  <header class="site-header container">
-    <a class="site-name" href="#top">个人主页</a>
-    <nav aria-label="主导航">
-      <a href="#projects">项目</a>
-      <a href="https://github.com/martinhamburger">GitHub</a>
-    </nav>
-  </header>
 
-  <main class="container">
-    <section class="hero" aria-labelledby="name">
-      <h1 id="name">Martin</h1>
-      <p class="intro">我在学习经济学，也喜欢用数据分析和编程做些小项目。这里汇集了我公开分享的作品。</p>
-    </section>
+<body>
+  <div class="spotlight" aria-hidden="true"></div>
+  <a class="skip-link" href="#content">跳到正文</a>
+  <div class="page">
+    <header class="site-header">
+      <h1>龚子涵</h1>
+      <p class="interests">复旦大学 经济学院</p>
+      <nav aria-label="主导航">
+        <a href="#about"><span class="nav-label">关于我</span></a>
+        <a href="#notes"><span class="nav-label">课程笔记</span></a>
+        <a href="#projects"><span class="nav-label">课程项目</span></a>
+      </nav>
+      <div class="profile-links">
+        <a class="profile-link" href="https://github.com/martinhamburger" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+          </svg>
+        </a>
+        <a class="profile-link" href="mailto:nyokabikelly8.33@gmail.com" aria-label="邮箱" title="邮箱">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0114.25 14H1.75A1.75 1.75 0 010 12.25v-8.5C0 2.784.784 2 1.75 2zM1.5 12.25a.25.25 0 00.25.25h12.5a.25.25 0 00.25-.25V4.073L8.06 8.558a.748.748 0 01-.94.03.748.748 0 01-.03-.03L1.5 4.073v8.177zM1.573 3.573L8 8.446l6.427-4.873A.25.25 0 0014.25 3.5H1.75a.25.25 0 00-.177.073z"/>
+          </svg>
+        </a>
+      </div>
+    </header>
 
-    <section class="projects" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">项目</h2>
-      <ul class="project-list">
-        <li>
-          <h3><a href="https://github.com/martinhamburger/two-kings-and-four-twos-game-center">纸牌游戏</a></h3>
-          <p>一个带有对局回放和残局编辑功能的网页纸牌游戏。</p>
-        </li>
-        <li>
-          <h3><a href="https://github.com/martinhamburger/profile">个人网站</a></h3>
-          <p>用 HTML 和 CSS 搭建的静态主页。</p>
-        </li>
-      </ul>
-    </section>
-  </main>
+    <main id="content" tabindex="-1">
+      <section class="section" id="about" aria-labelledby="bio-title">
+        <h2 id="bio-title">关于我</h2>
+        <p class="bio">我在学习经济学，也喜欢用数据分析和编程做些小项目。</p>
+      </section>
 
-  <footer class="site-footer container">
-    <a href="https://github.com/martinhamburger">@martinhamburger</a>
-  </footer>
+      <section class="section" id="notes" aria-labelledby="notes-title">
+        <h2 id="notes-title"><a class="course-heading-link" href="课程笔记/index.html">课程笔记</a></h2>
+        <div class="course-group">
+          <h3><a class="course-heading-link" href="课程笔记/index.html#required">专业必修</a></h3>
+          <ul class="course-preview">
+            <li><a class="notes-link" href="课程笔记/%E5%85%AC%E5%8F%B8%E9%87%91%E8%9E%8D/index.html">公司金融(H)</a></li>
+            <li><a class="notes-link" href="课程笔记/%E8%AE%A1%E9%87%8F%E7%BB%8F%E6%B5%8E%E5%AD%A6/index.html">计量经济学(H)</a>
+            </li>
+            <li><a class="notes-link" href="课程笔记/%E5%9B%BD%E9%99%85%E7%BB%8F%E6%B5%8E%E5%AD%A6/index.html">国际经济学</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="course-group">
+          <h3><a class="course-heading-link" href="课程笔记/index.html#advanced">专业进阶</a></h3>
+          <ul class="course-preview">
+            <li><a class="notes-link" href="课程笔记/%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B/index.html">微分方程</a></li>
+            <li><a class="notes-link" href="课程笔记/%E8%B5%84%E4%BA%A7%E5%AE%9A%E4%BB%B7/index.html">资产定价</a></li>
+          </ul>
+        </div>
+
+        <a class="notes-link course-directory-link" href="课程笔记/index.html">全部课程 <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">课程项目</h2>
+        <p class="course-empty">还没有课程项目。</p>
+        <ul class="project-list">
+          <!-- 把链接换成项目页面或仓库地址，再取消下方条目的注释。
+          <li>
+            <a class="project-link" href="course-projects/example.html">
+              <h3>课程项目标题</h3>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+              <p>用一句话说明项目研究了什么，或完成了什么。</p>
+              <div class="project-tags"><span>课程名</span></div>
+            </a>
+          </li>
+          -->
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const spotlight = document.querySelector('.spotlight');
+    const canShowSpotlight = window.matchMedia(
+      '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+    );
+    let pointerX = 0;
+    let pointerY = 0;
+    let spotlightFrame = null;
+
+    window.addEventListener('pointermove', (event) => {
+      if (!canShowSpotlight.matches || event.pointerType !== 'mouse') return;
+
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (spotlightFrame !== null) return;
+
+      spotlightFrame = requestAnimationFrame(() => {
+        spotlightFrame = null;
+        spotlight.style.setProperty('--pointer-x', pointerX + 'px');
+        spotlight.style.setProperty('--pointer-y', pointerY + 'px');
+        spotlight.classList.add('is-visible');
+      });
+    }, { passive: true });
+
+    function hideSpotlight() {
+      if (spotlightFrame !== null) cancelAnimationFrame(spotlightFrame);
+      spotlightFrame = null;
+      spotlight.classList.remove('is-visible');
+    }
+
+    document.documentElement.addEventListener('pointerleave', hideSpotlight);
+    window.addEventListener('blur', hideSpotlight);
+    canShowSpotlight.addEventListener('change', hideSpotlight);
+  </script>
 </body>
+
 </html>

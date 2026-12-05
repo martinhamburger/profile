@@ -1,0 +1,141 @@
+:root {
+  color-scheme: dark;
+  font-size: 106.25%;
+  --background: #111c2b;
+  --surface: #253147;
+  --ink: #f6efe6;
+  --muted: #bbc7d7;
+  --accent: #c9c7ff;
+  --accent-bright: #ffd2a2;
+  --on-gold: #322015;
+  --line: #37465d;
+  --tag: #47333a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font: 700 1.0625rem/1.75 "Times New Roman", Times, FangSong, "仿宋", STFangsong, "华文仿宋", "Songti SC", "Noto Serif CJK SC", serif;
+}
+
+main {
+  width: min(calc(100% - 2.5rem), 38rem);
+  margin-inline: auto;
+  padding-block: clamp(3rem, 10vw, 7rem);
+}
+
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.back {
+  color: var(--muted);
+  text-underline-offset: .24em;
+}
+
+.back:hover { color: var(--accent-bright); }
+
+h1 {
+  margin: .75rem 0 1.5rem;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0 0 .7rem;
+  color: var(--accent);
+  font-size: 1.25rem;
+}
+
+.course-category { scroll-margin-top: 1.5rem; }
+.course-category + .course-category { margin-top: 2rem; }
+
+.course-content p {
+  margin: 0 0 1rem;
+}
+
+.course-content .pdf-reference,
+.course-content p:has(+ .pdf-reference) {
+  margin-bottom: .3rem;
+}
+
+.pdf-link {
+  color: var(--accent);
+  text-underline-offset: .24em;
+  text-decoration-color: var(--line);
+  transition: color 220ms ease, text-decoration-color 220ms ease;
+}
+
+.pdf-link:is(:hover, :focus-visible) {
+  color: var(--accent-bright);
+  text-decoration-color: currentColor;
+}
+
+.pdf-label {
+  display: inline-block;
+  margin-inline-start: .1em;
+  padding: 0 .38em;
+  border-radius: .25em;
+  background: var(--tag);
+  color: var(--accent-bright);
+  font-size: .72em;
+  line-height: 1.5;
+  transition: background-color 240ms ease, color 240ms ease, box-shadow 240ms ease;
+}
+
+.pdf-link:is(:hover, :focus-visible) .pdf-label {
+  background: var(--accent-bright);
+  color: var(--on-gold);
+  box-shadow: 0 0 .8rem rgb(255 210 162 / 20%);
+}
+
+.entries {
+  margin: 0;
+  padding: 0;
+  border-block: 1px solid var(--line);
+  list-style: none;
+}
+
+.entries li + li { border-top: 1px solid var(--line); }
+
+.entries a {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .15rem 1rem;
+  padding: .8rem .65rem;
+  text-decoration: none;
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+.entries a::before {
+  position: absolute;
+  inset: .8rem auto .8rem 0;
+  width: 2px;
+  border-radius: 1px;
+  background: linear-gradient(var(--accent), var(--accent-bright));
+  content: "";
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 300ms cubic-bezier(.2, .75, .25, 1);
+}
+
+.entries a:is(:hover, :focus-visible)::before { transform: scaleY(1); }
+
+.entries a:is(:hover, :focus-visible) {
+  background: var(--surface);
+  color: var(--accent-bright);
+}
+
+.detail {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdf-link, .pdf-label, .entries a, .entries a::before { transition: none; }
+}
