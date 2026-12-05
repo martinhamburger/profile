@@ -46,7 +46,7 @@ h1 {
 h2 {
   margin: 0 0 .7rem;
   color: var(--accent);
-  font-size: 1.25rem;
+  font-size: 1.4rem;
 }
 
 .course-category { scroll-margin-top: 1.5rem; }
@@ -107,24 +107,26 @@ h2 {
   align-items: baseline;
   justify-content: space-between;
   gap: .15rem 1rem;
-  padding: .8rem .65rem;
+  padding: 1rem .75rem;
+  font-size: 1.2rem;
+  line-height: 1.65;
   text-decoration: none;
   transition: background-color 240ms ease, color 240ms ease;
 }
 
 .entries a::before {
   position: absolute;
-  inset: .8rem auto .8rem 0;
-  width: 2px;
+  inset: auto .65rem 0 .65rem;
+  height: 2px;
   border-radius: 1px;
-  background: linear-gradient(var(--accent), var(--accent-bright));
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
   content: "";
-  transform: scaleY(0);
-  transform-origin: top;
+  transform: scaleX(0);
+  transform-origin: left;
   transition: transform 300ms cubic-bezier(.2, .75, .25, 1);
 }
 
-.entries a:is(:hover, :focus-visible)::before { transform: scaleY(1); }
+.entries a:is(:hover, :focus-visible)::before { transform: scaleX(1); }
 
 .entries a:is(:hover, :focus-visible) {
   background: var(--surface);
@@ -133,7 +135,7 @@ h2 {
 
 .detail {
   color: var(--muted);
-  font-size: .9rem;
+  font-size: 1rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

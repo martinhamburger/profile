@@ -24,7 +24,7 @@
       --font-family: "Times New Roman", Times, FangSong, "仿宋", STFangsong, "华文仿宋", "Songti SC", "Noto Serif CJK SC", serif;
       --font-weight: 700;
       --page-width: 70rem;
-      --section-gap: clamp(3rem, 7vw, 6rem);
+      --section-gap: clamp(.75rem, 2vw, 1.25rem);
       --hover-curve: cubic-bezier(.2, .75, .25, 1);
       --spotlight-color: color-mix(in srgb, var(--lavender) 12%, transparent);
     }
@@ -37,19 +37,13 @@
 
     body {
       margin: 0;
-      background: var(--background);
+      background:
+        radial-gradient(ellipse at 90% 0%, #73629d28, transparent 48%),
+        radial-gradient(ellipse at 0% 75%, #367b9220, transparent 52%),
+        linear-gradient(155deg, #172339, var(--background) 55%, #121d2c);
+      min-height: 100vh;
       color: var(--ink);
       font: var(--font-weight) 1.0625rem/1.75 var(--font-family);
-    }
-
-    .spotlight {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(36rem circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
-          var(--spotlight-color), transparent 75%);
-      transition: opacity 280ms var(--hover-curve);
     }
 
     .page {
@@ -116,7 +110,7 @@
     nav {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: stretch;
       gap: .6rem;
       margin-top: 2.6rem;
     }
@@ -126,11 +120,12 @@
       grid-template-columns: 1.6rem minmax(0, 1fr);
       align-items: center;
       gap: .65rem;
-      min-height: 2.65rem;
-      min-width: 9.5rem;
+      min-height: 3rem;
+      min-width: 0;
+      width: 100%;
       padding: .35rem 1.2rem .35rem 0;
       color: var(--muted);
-      font-size: 1rem;
+      font-size: clamp(1.2rem, 1.8vw, 1.35rem);
       text-decoration: none;
       transition: color 320ms var(--hover-curve);
     }
@@ -172,12 +167,13 @@
     .profile-links {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       gap: .35rem 1rem;
       margin-top: 2.75rem;
     }
 
     .profile-link {
+      position: relative;
       display: inline-flex;
       align-items: center;
       gap: .4rem;
@@ -186,14 +182,74 @@
       text-decoration-color: var(--line);
     }
 
+    button.profile-link {
+      position: relative;
+      padding: 0;
+      border: 0;
+      background: none;
+      font-family: inherit;
+      font-size: .95rem;
+      line-height: inherit;
+      cursor: pointer;
+    }
+
+    .copy-status {
+      position: absolute;
+      left: 0;
+      top: calc(100% + .65rem);
+      max-width: calc(100vw - 3rem);
+      width: max-content;
+      overflow-wrap: anywhere;
+      text-align: left;
+      z-index: 2;
+      padding: .45rem .75rem;
+      border: 1px solid var(--line);
+      border-radius: .4rem;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 4px 14px #0002;
+      font-size: .8rem;
+      font-weight: 400;
+      line-height: 1.5;
+      white-space: normal;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .profile-link:is(:hover, :focus-visible) .copy-status {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    @media (max-width: 600px) {
+      .copy-status {
+        left: 0;
+        transform: none;
+        max-width: calc(100vw - 5rem);
+        white-space: normal;
+        overflow-wrap: anywhere;
+        text-align: left;
+      }
+    }
+
     .profile-link svg {
       width: 1.15em;
       height: 1.15em;
       flex-shrink: 0;
     }
 
+    main {
+      min-width: 0;
+    }
+
     .section {
       scroll-margin-top: 2rem;
+      padding: clamp(1.35rem, 2.5vw, 2rem);
+      border: 1px solid #bbc7d71c;
+      border-radius: 1.1rem;
+      background: linear-gradient(135deg, #bbc7d709, #bbc7d702);
+      box-shadow: 0 12px 36px #050b1410;
     }
 
     .section+.section {
@@ -206,7 +262,7 @@
       gap: .65rem;
       margin: 0 0 1.15rem;
       color: var(--accent);
-      font-size: 1.3rem;
+      font-size: 1.5rem;
       letter-spacing: .04em;
     }
 
@@ -218,10 +274,58 @@
       content: "";
     }
 
+    .about-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .5rem 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .about-heading h2 {
+      margin-bottom: 0;
+    }
+
+    .resume-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      color: var(--muted);
+      font-size: .95rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .resume-link span {
+      transition: transform 220ms ease;
+    }
+
+    .resume-link:is(:hover, :focus-visible) {
+      color: var(--accent-bright);
+    }
+
+    .resume-link:is(:hover, :focus-visible) span {
+      transform: translate(2px, -2px);
+    }
+
+    .sidebar-intro {
+      margin-top: 1.6rem;
+    }
+
+    .sidebar-intro .bio {
+      font-size: 1.05rem;
+      line-height: 1.9;
+    }
+
+    .sidebar-intro .resume-link {
+      margin-top: .8rem;
+    }
+
     .bio {
       max-width: 35ch;
       margin: 0;
-      font-size: clamp(1.15rem, 2vw, 1.35rem);
+      font-size: clamp(1.2rem, 2vw, 1.45rem);
     }
 
     .course-empty {
@@ -231,21 +335,38 @@
     }
 
     .notes-link {
-      display: inline-block;
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      padding: .18rem .85rem;
+      border: 1px solid #c9c7ff30;
+      border-radius: 999px;
       color: var(--accent);
+      line-height: 1.55;
       text-decoration: none;
-      background-image: linear-gradient(90deg, var(--lavender), var(--accent-bright)),
-        linear-gradient(var(--card-edge), var(--card-edge));
-      background-position: left calc(100% - .1em);
-      background-repeat: no-repeat;
-      background-size: 0 2px, 100% 1px;
-      transition: color 220ms ease, background-size 360ms var(--hover-curve);
+      background: #c9c7ff06;
+      transition: color 300ms ease, border-color 300ms ease;
     }
 
-    .notes-link:hover,
-    .notes-link:focus-visible {
-      color: var(--accent-bright);
-      background-size: 100% 2px, 100% 1px;
+    .notes-link::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      z-index: -1;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--interaction-gradient-start), var(--interaction-gradient-middle) 55%, var(--interaction-gradient-end));
+      clip-path: inset(0 100% 0 0 round 999px);
+      transition: clip-path 420ms var(--hover-curve);
+    }
+
+    .notes-link:is(:hover, :focus-visible) {
+      color: var(--ink);
+      border-color: transparent;
+    }
+
+    .notes-link:is(:hover, :focus-visible)::before {
+      clip-path: inset(0 0 0 0 round 999px);
     }
 
     .course-heading-link {
@@ -263,13 +384,13 @@
     .course-group h3 {
       margin: 0 0 .35rem;
       color: var(--muted);
-      font-size: 1rem;
+      font-size: 1.1rem;
     }
 
     .course-preview {
       display: flex;
       flex-wrap: wrap;
-      gap: .25rem 1.15rem;
+      gap: .55rem .65rem;
       margin: 0;
       padding: 0;
       list-style: none;
@@ -280,7 +401,7 @@
     }
 
     .course-directory-link {
-      margin-top: 1rem;
+      margin-top: 0;
       font-size: .95rem;
     }
 
@@ -368,6 +489,7 @@
       }
 
       :is(a, .project-link, .project-arrow, .nav-label),
+      .notes-link::before,
       nav a::before {
         transition: none;
       }
@@ -408,42 +530,96 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="interactions.css">
+  <script src="interactions.js" defer></script>
+  <link rel="stylesheet" href="课程项目/projects.css">
 </head>
 
 <body>
-  <div class="spotlight" aria-hidden="true"></div>
   <a class="skip-link" href="#content">跳到正文</a>
   <div class="page">
     <header class="site-header">
       <h1>龚子涵</h1>
       <p class="interests">复旦大学 经济学院</p>
+      <div class="sidebar-intro">
+        <p class="bio">复旦大学24级经济学（数理经济方向）-人工智能双学位在读。很高兴认识你～</p>
+        <a class="text-entry resume-link" href="简历/龚子涵简历中文.pdf" target="_blank" rel="noopener"
+          aria-label="查看中文版个人简历（PDF，在新标签页打开）">个人简历 <span aria-hidden="true">↗</span></a>
+      </div>
       <nav aria-label="主导航">
-        <a href="#about"><span class="nav-label">关于我</span></a>
-        <a href="#notes"><span class="nav-label">课程笔记</span></a>
+        <a href="#team-projects"><span class="nav-label">团队项目</span></a>
         <a href="#projects"><span class="nav-label">课程项目</span></a>
+        <a href="#notes"><span class="nav-label">课程笔记</span></a>
       </nav>
       <div class="profile-links">
-        <a class="profile-link" href="https://github.com/martinhamburger" aria-label="GitHub" title="GitHub">
+        <a class="profile-link" href="https://github.com/martinhamburger" aria-label="GitHub">
           <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
-            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+            <path
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
           </svg>
+          <span class="copy-status">GitHub · 点击跳转</span>
         </a>
-        <a class="profile-link" href="mailto:nyokabikelly8.33@gmail.com" aria-label="邮箱" title="邮箱">
+        <button class="profile-link" id="copy-email" data-copy="nyokabikelly8.33@gmail.com" data-copy-success="邮箱已复制" type="button" aria-label="复制邮箱 nyokabikelly8.33@gmail.com">
           <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
-            <path d="M1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0114.25 14H1.75A1.75 1.75 0 010 12.25v-8.5C0 2.784.784 2 1.75 2zM1.5 12.25a.25.25 0 00.25.25h12.5a.25.25 0 00.25-.25V4.073L8.06 8.558a.748.748 0 01-.94.03.748.748 0 01-.03-.03L1.5 4.073v8.177zM1.573 3.573L8 8.446l6.427-4.873A.25.25 0 0014.25 3.5H1.75a.25.25 0 00-.177.073z"/>
+            <path
+              d="M1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0114.25 14H1.75A1.75 1.75 0 010 12.25v-8.5C0 2.784.784 2 1.75 2zM1.5 12.25a.25.25 0 00.25.25h12.5a.25.25 0 00.25-.25V4.073L8.06 8.558a.748.748 0 01-.94.03.748.748 0 01-.03-.03L1.5 4.073v8.177zM1.573 3.573L8 8.446l6.427-4.873A.25.25 0 0014.25 3.5H1.75a.25.25 0 00-.177.073z" />
           </svg>
-        </a>
+          <span class="copy-status" id="copy-email-status" role="status" aria-live="polite">Gmail · 点击复制</span>
+        </button>
+        <button class="profile-link" id="copy-wechat" type="button" data-copy="maart1nham6ur9er" data-copy-success="公众号已复制" aria-label="复制微信公众号 maart1nham6ur9er">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M9 3C4.58 3 1 5.91 1 9.5c0 2.04 1.16 3.86 2.98 5.05L3.2 17l2.9-1.43c.91.28 1.89.43 2.9.43.21 0 .43-.01.64-.02A6.7 6.7 0 0 1 9 13.1c0-3.65 3.5-6.6 7.8-6.6h.34C15.8 4.42 12.67 3 9 3Zm-2.6 4a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm5.2 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/>
+            <path d="M23 13.1c0-3.04-2.78-5.5-6.2-5.5s-6.2 2.46-6.2 5.5 2.78 5.5 6.2 5.5c.82 0 1.6-.14 2.32-.4l2.5 1.3-.64-2.14C22.22 16.36 23 14.82 23 13.1Zm-8.3-1.9a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Zm4.2 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Z"/>
+          </svg>
+          <span class="copy-status" role="status" aria-live="polite">微信公众号 · 点击复制</span>
+        </button>
       </div>
     </header>
 
     <main id="content" tabindex="-1">
-      <section class="section" id="about" aria-labelledby="bio-title">
-        <h2 id="bio-title">关于我</h2>
-        <p class="bio">我在学习经济学，也喜欢用数据分析和编程做些小项目。</p>
+
+
+      <section class="section" id="team-projects" aria-labelledby="team-projects-title">
+        <h2 id="team-projects-title">团队项目</h2>
+        <ul class="project-list">
+          <li>
+            <a class="project-link" href="团队项目/vesti/index.html">
+              <h3><span class="project-number">01 /</span> Vesti</h3>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+              <p>本地优先的AI记录插件 · 心迹群岛（南京）智能科技有限公司</p>
+              <div class="project-tags"><span>黑客松全国金奖</span><span>创业经历</span></div>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">课程项目</h2>
+        <ul class="project-list">
+          <li>
+            <a class="project-link" href="课程项目/资产定价/index.html">
+              <h3><span class="project-number">01 /</span> 因子QKV设计</h3>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+              <p>资产定价课程项目 · 可视化汇报</p>
+              <div class="project-tags"><span>资产定价</span><span>Transformer</span></div>
+            </a>
+          </li>
+          <li>
+            <a class="project-link" href="课程项目/人工智能导论/index.html">
+              <h3><span class="project-number">02 /</span> 手搓 Transformer</h3>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+              <p>复旦大学人工智能导论课程项目 · 汇报内容可视化</p>
+              <div class="project-tags"><span>人工智能导论</span><span>manim视频</span></div>
+            </a>
+          </li>
+        </ul>
       </section>
 
       <section class="section" id="notes" aria-labelledby="notes-title">
-        <h2 id="notes-title"><a class="course-heading-link" href="课程笔记/index.html">课程笔记</a></h2>
+        <div class="about-heading">
+          <h2 id="notes-title"><a class="course-heading-link" href="课程笔记/index.html">课程笔记</a></h2>
+          <a class="text-entry course-directory-link" href="课程笔记/index.html">全部课程 <span aria-hidden="true">↗</span></a>
+        </div>
         <div class="course-group">
           <h3><a class="course-heading-link" href="课程笔记/index.html#required">专业必修</a></h3>
           <ul class="course-preview">
@@ -463,61 +639,42 @@
           </ul>
         </div>
 
-        <a class="notes-link course-directory-link" href="课程笔记/index.html">全部课程 <span aria-hidden="true">→</span></a>
-      </section>
-
-      <section class="section" id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title">课程项目</h2>
-        <p class="course-empty">还没有课程项目。</p>
-        <ul class="project-list">
-          <!-- 把链接换成项目页面或仓库地址，再取消下方条目的注释。
-          <li>
-            <a class="project-link" href="course-projects/example.html">
-              <h3>课程项目标题</h3>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-              <p>用一句话说明项目研究了什么，或完成了什么。</p>
-              <div class="project-tags"><span>课程名</span></div>
-            </a>
-          </li>
-          -->
-        </ul>
       </section>
     </main>
   </div>
 
   <script>
-    const spotlight = document.querySelector('.spotlight');
-    const canShowSpotlight = window.matchMedia(
-      '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
-    );
-    let pointerX = 0;
-    let pointerY = 0;
-    let spotlightFrame = null;
+    // Keep hover hints within the viewport, including narrow screens and zoom.
+    document.querySelectorAll('.profile-link').forEach((link) => {
+      const hint = link.querySelector('.copy-status');
+      if (!hint) return;
+      const positionHint = () => {
+        hint.style.left = '0px';
+        const bounds = hint.getBoundingClientRect();
+        const shift = Math.max(12 - bounds.left, Math.min(0, window.innerWidth - 12 - bounds.right));
+        hint.style.left = shift + 'px';
+      };
+      link.addEventListener('pointerenter', positionHint);
+      link.addEventListener('focus', positionHint);
+      window.addEventListener('resize', positionHint);
+    });
 
-    window.addEventListener('pointermove', (event) => {
-      if (!canShowSpotlight.matches || event.pointerType !== 'mouse') return;
-
-      pointerX = event.clientX;
-      pointerY = event.clientY;
-      if (spotlightFrame !== null) return;
-
-      spotlightFrame = requestAnimationFrame(() => {
-        spotlightFrame = null;
-        spotlight.style.setProperty('--pointer-x', pointerX + 'px');
-        spotlight.style.setProperty('--pointer-y', pointerY + 'px');
-        spotlight.classList.add('is-visible');
+    document.querySelectorAll('[data-copy]').forEach((button) => {
+      const status = button.querySelector('.copy-status');
+      const label = status.textContent;
+      let timer;
+      button.addEventListener('click', async () => {
+        clearTimeout(timer);
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy);
+          status.textContent = button.dataset.copySuccess;
+          timer = setTimeout(() => { status.textContent = label; }, 3000);
+        } catch {
+          status.textContent = '请手动复制：' + button.dataset.copy;
+        }
       });
-    }, { passive: true });
+    });
 
-    function hideSpotlight() {
-      if (spotlightFrame !== null) cancelAnimationFrame(spotlightFrame);
-      spotlightFrame = null;
-      spotlight.classList.remove('is-visible');
-    }
-
-    document.documentElement.addEventListener('pointerleave', hideSpotlight);
-    window.addEventListener('blur', hideSpotlight);
-    canShowSpotlight.addEventListener('change', hideSpotlight);
   </script>
 </body>
 

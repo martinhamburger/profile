@@ -1,0 +1,226 @@
+/* Shared motion and local lighting for the homepage and course notes. */
+/* Dot-grid and graph-paper references: uiCookies dark background patterns.
+   Keep patterns directly in the background to avoid negative-layer hiding. */
+body {
+  background-image:
+    radial-gradient(ellipse at 75% 40%, #111c2be6, transparent 75%),
+    radial-gradient(circle, #c9c7ff60 1px, transparent 1.5px),
+    radial-gradient(ellipse at 2% 8%, #8b70be48, transparent 43%),
+    radial-gradient(ellipse at 96% 35%, #527e9c38, transparent 46%),
+    radial-gradient(ellipse at 12% 88%, #a7786333, transparent 42%),
+    linear-gradient(145deg, #1c263d, #111c2b 48%, #1c2535);
+  background-size: auto, 48px 48px, auto, auto, auto, auto;
+  min-height: 100vh;
+}
+
+:is(.section, .course-category, .course-content) {
+  position: relative;
+  isolation: isolate;
+  transition: border-color 300ms ease, box-shadow 300ms ease, background-color 300ms ease;
+}
+:is(.section, .course-category, .course-content)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(13rem circle at var(--local-x, 50%) var(--local-y, 50%), #c9c7ff12, transparent 75%);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.course-category, .course-content {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid #bbc7d71c;
+  border-radius: 1rem;
+  background: #bbc7d704;
+}
+:is(.section, .course-category, .course-content):focus-within {
+  border-color: #c9c7ff55;
+}
+.pdf-link {
+  text-decoration: none;
+  background-image: linear-gradient(90deg, var(--accent), var(--accent-bright)), linear-gradient(var(--line), var(--line));
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  background-size: 0 2px, 100% 1px;
+  padding-bottom: .18em;
+  transition: color 240ms ease, background-size 360ms ease;
+}
+.pdf-link:is(:hover, :focus-visible) { background-size: 100% 2px, 100% 1px; }
+.entries a > span:first-child { transition: transform 300ms ease; }
+.entries a:is(:hover, :focus-visible) > span:first-child { transform: translateX(.25rem); }
+.profile-link { transition: color 220ms ease, transform 220ms ease; }
+.profile-link:is(:hover, :focus-visible) { color: var(--accent-bright); transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) {
+  :is(.section, .course-category, .course-content):hover {
+    border-color: #c9c7ff55;
+    box-shadow: 0 12px 32px #050b1420;
+  }
+  :is(.section, .course-category, .course-content):hover::after { opacity: 1; }
+  .section h2 { transition: transform 300ms ease; }
+  .section:hover h2 { transform: translateX(.2rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .profile-link, .section h2, .entries a > span:first-child { transform: none !important; }
+  :is(.section, .course-category, .course-content)::after { display: none; }
+}
+
+/* Open sections with consistent alignment, without glass panels. */
+:is(.section, .course-category, .course-content) {
+  padding: 1rem 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+:is(.section, .course-category) + :is(.section, .course-category) {
+  border-top: 1px solid #bbc7d718;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.section, .course-category, .course-content):hover {
+    box-shadow: none;
+    border-color: var(--line);
+  }
+}
+
+/* Elastic hover feedback, without pointer-following light. */
+:is(.section, .course-category, .course-content)::after { display: none; }
+:root { --spring: cubic-bezier(.22, 1.5, .45, 1); }
+.text-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .2rem 0;
+  color: var(--muted);
+  font-size: .95rem;
+  white-space: nowrap;
+  text-decoration: none;
+  background-image: linear-gradient(90deg, #c9c7ff88, #ffd2a288);
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  transition: color 250ms ease, background-size 350ms ease, transform 450ms var(--spring);
+}
+.text-entry span { transition: transform 450ms var(--spring); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .notes-link {
+    transition: color 300ms ease, border-color 300ms ease, transform 480ms var(--spring);
+  }
+  .notes-link:hover { transform: translateY(-2px) scale(1.035); }
+  .text-entry:hover { transform: translateY(-1px); background-size: 100% 1px; color: var(--ink); }
+  .text-entry:hover span { transform: translate(3px, -3px); }
+  nav .nav-label { transition: transform 480ms var(--spring); }
+  nav a:hover .nav-label { transform: translateX(.45rem) scale(1.06); }
+  .entries a > span:first-child { transition: transform 480ms var(--spring); }
+  .entries a:hover > span:first-child { transform: translateX(.4rem); }
+  .profile-link { transition: color 220ms ease, transform 480ms var(--spring); }
+  .profile-link:hover { transform: translateY(-2px) scale(1.08); }
+  :is(#projects, #team-projects) .project-link { transition: transform 500ms var(--spring), color 250ms ease; }
+  :is(#projects, #team-projects) .project-link:hover { transform: translateX(3px); }
+  :is(#projects, #team-projects) .project-link h3, :is(#projects, #team-projects) .project-arrow { transition: transform 500ms var(--spring); }
+}
+.notes-link:active, .text-entry:active, :is(#projects, #team-projects) .project-link:active, .profile-link:active {
+  transform: scale(.98);
+}
+.text-entry:focus-visible { background-size: 100% 1px; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .notes-link, .text-entry, .text-entry span, :is(#projects, #team-projects) .project-link { transform: none !important; }
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Reading position takes precedence over a previous URL fragment. */
+.page nav a[href] { color: var(--muted); }
+.page nav a[aria-current="location"],
+.page nav a[href]:is(:hover, :focus-visible) { color: var(--accent-bright); }
+.page nav a[aria-current="location"]::before { transform: scaleX(1); }
+.page nav a[aria-current="location"] .nav-label { transform: translateX(.45rem); }
+@media (prefers-reduced-motion: reduce) {
+  .page nav a[aria-current="location"] .nav-label { transform: none; }
+}
+
+
+/* Shared richer gradient for project and inner-page entry points. */
+:root {
+  --interaction-gradient-start: #b5a0ff66;
+  --interaction-gradient-middle: #82b9da55;
+  --interaction-gradient-end: #ffbb8166;
+}
+:is(.entries a, .pdf-link, .project-entry) {
+  isolation: isolate;
+  position: relative;
+}
+:is(.entries a, .pdf-link, .project-entry)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: .4rem;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--interaction-gradient-start), var(--interaction-gradient-middle) 55%, var(--interaction-gradient-end));
+  clip-path: inset(0 100% 0 0 round .4rem);
+  transition: clip-path 420ms ease;
+}
+:is(.pdf-link, .project-entry) { padding: .3rem .5rem; }
+:is(.entries a, .pdf-link, .project-entry):is(:hover, :focus-visible)::after {
+  clip-path: inset(0 0 0 0 round .4rem);
+}
+.entries a:is(:hover, :focus-visible) { background: transparent; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  :is(.entries a, .pdf-link, .project-entry)::after { transition: none; }
+}
+
+/* One palette and one reveal motion for all gradient hover accents. */
+.text-entry {
+  isolation: isolate;
+  position: relative;
+  background-image: none;
+}
+.text-entry::before {
+  content: '';
+  position: absolute;
+  inset: 0 -.4rem;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: .3rem;
+  background: linear-gradient(90deg, var(--interaction-gradient-start), var(--interaction-gradient-middle) 55%, var(--interaction-gradient-end));
+  clip-path: inset(0 100% 0 0 round .3rem);
+  transition: clip-path 420ms ease;
+}
+.text-entry:is(:hover, :focus-visible)::before { clip-path: inset(0 0 0 0 round .3rem); }
+.notes-link::before { transition: clip-path 420ms ease; }
+nav a::before, .entries a::before {
+  background: linear-gradient(90deg, var(--interaction-gradient-start), var(--interaction-gradient-middle) 55%, var(--interaction-gradient-end));
+  transition: transform 420ms ease;
+  transform-origin: left;
+}
+.pdf-link { background-image: none; }
+@media (prefers-reduced-motion: reduce) {
+  .text-entry::before, .notes-link::before, nav a::before, .entries a::before { transition: none; }
+}
+
+/* Comfortable shared pointer targets without enlarging the icon artwork. */
+.profile-links {
+  align-items: center;
+  gap: .25rem;
+}
+.profile-links .profile-link {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  justify-content: center;
+  border-radius: .6rem;
+}
+.profile-links .profile-link svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.profile-links .copy-status {
+  top: calc(100% + .2rem);
+}

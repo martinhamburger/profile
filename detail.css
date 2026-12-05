@@ -1,0 +1,94 @@
+/* Single stylesheet entry for every detail page. Import order is intentional. */
+@import url("课程笔记/notes.css");
+@import url("interactions.css");
+@import url("课程项目/projects.css");
+
+:root {
+  --detail-leading: 1.65;
+  --detail-paragraph-gap: .8rem;
+  --detail-section-gap: 1.4rem;
+  --detail-material-gap: .35rem;
+}
+
+/* Shared layout for every course-note and course-project detail page. */
+.detail-page main {
+  width: min(calc(100% - 2.5rem), 44rem);
+  padding-block: clamp(2.5rem, 8vw, 5rem);
+}
+.detail-page h1,
+.detail-page .project-hero h1 {
+  margin: 1.25rem 0 1.5rem;
+  font-size: clamp(2rem, 5.5vw, 3rem);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+.detail-page .project-hero { padding: 0; }
+.detail-page .project-eyebrow {
+  display: block;
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: .85rem;
+  letter-spacing: .06em;
+}
+.detail-page .project-eyebrow + h1 { margin-top: .65rem; }
+.detail-page .course-content,
+.detail-page .project-chapter {
+  padding: 0;
+  border: 0;
+  font-size: 1.0625rem;
+  line-height: var(--detail-leading);
+}
+.detail-page .project-chapter { margin-top: var(--detail-section-gap); }
+.detail-page .project-intro {
+  margin: 0 0 1rem;
+  max-width: none;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: var(--detail-leading);
+}
+.detail-page .project-entry,
+.detail-page .pdf-link {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: .15rem .5rem;
+  line-height: var(--detail-leading);
+  border: 0;
+  border-radius: .4rem;
+  color: var(--accent);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.detail-page .project-entry span { margin-left: .6rem; }
+.detail-page .back {
+  display: inline-block;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 220ms ease, transform 420ms var(--spring);
+}
+.detail-page .back:is(:hover, :focus-visible) {
+  color: var(--accent-bright);
+  transform: translateX(-3px);
+}
+.detail-page img { max-width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .detail-page .back { transition: none; transform: none; }
+}
+
+/* Paragraph rhythm is shared by notes, projects and material lists. */
+.detail-page :is(.course-content, .project-chapter) p {
+  margin: 0;
+  line-height: var(--detail-leading);
+}
+.detail-page :is(.course-content, .project-chapter) p + p {
+  margin-top: var(--detail-paragraph-gap);
+}
+.detail-page :is(.course-content, .project-chapter) p:has(> :is(.pdf-link, .project-entry):only-child) + p:has(> :is(.pdf-link, .project-entry):only-child) {
+  margin-top: var(--detail-material-gap);
+}
+.detail-page .project-chapter h2 {
+  margin: 0 0 .5rem;
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
