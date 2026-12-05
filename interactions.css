@@ -139,7 +139,7 @@ html { scroll-behavior: smooth; }
 .page nav a[aria-current="location"],
 .page nav a[href]:is(:hover, :focus-visible) { color: var(--accent-bright); }
 .page nav a[aria-current="location"]::before { transform: scaleX(1); }
-.page nav a[aria-current="location"] .nav-label { transform: translateX(.45rem); }
+.page nav a[aria-current="location"] .nav-label { transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .page nav a[aria-current="location"] .nav-label { transform: none; }
 }

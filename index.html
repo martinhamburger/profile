@@ -85,12 +85,13 @@
       gap: clamp(2rem, 7vw, 7rem);
       width: min(calc(100% - clamp(2.5rem, 10vw, 8rem)), var(--page-width));
       margin-inline: auto;
-      padding-block: clamp(3.5rem, 9vw, 7rem);
+      --page-top: clamp(3.5rem, 9vw, 7rem);
+      padding-block: var(--page-top);
     }
 
     .site-header {
       position: sticky;
-      top: 3rem;
+      top: var(--page-top);
       align-self: start;
     }
 
@@ -502,6 +503,12 @@
       .project-link:is(:hover, :focus-visible) .project-arrow {
         transform: none;
       }
+    }
+
+    @media (min-width: 37.001rem) and (max-height: 780px) {
+      .page { --page-top: 1.5rem; }
+      .site-header nav { margin-top: 1.4rem; gap: .3rem; }
+      .site-header .profile-links { margin-top: 1rem; }
     }
 
     @media (max-width: 37rem) {
