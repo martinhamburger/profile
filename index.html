@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Martin 的个人主页，记录经济学、数据分析与编程相关的学习和项目。">
+  <title>Martin · 个人主页</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf8f2;
+      --ink: #202b25;
+      --muted: #4e5e55;
+      --accent: #24583e;
+      --line: #d9ded2;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.75 system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .container {
+      width: min(100% - 2.75rem, 48rem);
+      margin-inline: auto;
+    }
+
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:hover { color: var(--ink); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-block: 1.45rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .site-name { color: var(--ink); font-weight: 650; text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; }
+    nav a { font-size: .9rem; }
+
+    .hero { padding-block: clamp(3rem, 11vw, 6rem) clamp(2rem, 6vw, 3.5rem); }
+    h1 {
+      margin: 0;
+      font: 400 clamp(3.1rem, 10vw, 6rem)/1 Georgia, serif;
+      letter-spacing: -.045em;
+      color: var(--accent);
+    }
+
+    .intro { max-width: 34rem; margin: 1.35rem 0 0; color: var(--muted); }
+    .projects, .site-footer { border-top: 1px solid var(--line); }
+    h2 { margin: 1.65rem 0 .75rem; font-size: 1.25rem; }
+    .project-list { margin: 0; padding: 0; list-style: none; }
+    .project-list li { padding-block: .9rem; }
+    .project-list li + li { border-top: 1px solid var(--line); }
+    h3 { margin: 0; font-size: 1rem; }
+    .project-list p { margin: .25rem 0 0; color: var(--muted); }
+    .site-footer { margin-top: 2.75rem; padding-block: 1.25rem 2rem; font-size: .9rem; }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header container">
+    <a class="site-name" href="#top">个人主页</a>
+    <nav aria-label="主导航">
+      <a href="#projects">项目</a>
+      <a href="https://github.com/martinhamburger">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="name">
+      <h1 id="name">Martin</h1>
+      <p class="intro">我在学习经济学，也喜欢用数据分析和编程做些小项目。这里汇集了我公开分享的作品。</p>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">项目</h2>
+      <ul class="project-list">
+        <li>
+          <h3><a href="https://github.com/martinhamburger/two-kings-and-four-twos-game-center">纸牌游戏</a></h3>
+          <p>一个带有对局回放和残局编辑功能的网页纸牌游戏。</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/martinhamburger/profile">个人网站</a></h3>
+          <p>用 HTML 和 CSS 搭建的静态主页。</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <a href="https://github.com/martinhamburger">@martinhamburger</a>
+  </footer>
+</body>
+</html>
